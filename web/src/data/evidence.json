@@ -1,0 +1,80 @@
+{
+  "generated": "2026-12-09",
+  "difficulty": {
+    "fixed": {
+      "success": 0.453,
+      "off_target": 0.323,
+      "sessions_with_3_fails": 0.676,
+      "ability_error": 0.244
+    },
+    "staircase 1-up 1-down": {
+      "success": 0.493,
+      "off_target": 0.257,
+      "sessions_with_3_fails": 0.639,
+      "ability_error": 0.255
+    },
+    "staircase 2-up 1-down": {
+      "success": 0.68,
+      "off_target": 0.088,
+      "sessions_with_3_fails": 0.214,
+      "ability_error": 0.251
+    },
+    "adaptive, no guard": {
+      "success": 0.739,
+      "off_target": 0.101,
+      "sessions_with_3_fails": 0.181,
+      "ability_error": 0.253
+    },
+    "adaptive": {
+      "success": 0.744,
+      "off_target": 0.098,
+      "sessions_with_3_fails": 0.136,
+      "ability_error": 0.247
+    }
+  },
+  "memory": {
+    "spaced retrieval + errorless (BrainBuddy)": {
+      "recall_next_day": 0.47,
+      "practice_success": 0.694,
+      "wrong_answers_per_day": 3.13
+    },
+    "same ladder, free recall only": {
+      "recall_next_day": 0.169,
+      "practice_success": 0.502,
+      "wrong_answers_per_day": 5.89
+    },
+    "daily quiz, same number of questions": {
+      "recall_next_day": 0,
+      "practice_success": 0.262,
+      "wrong_answers_per_day": 7.56
+    }
+  },
+  "trend": {
+    "chosen_k": 1,
+    "chosen_h": 12,
+    "calibration": {
+      "false_alert_stable": 0.088,
+      "caught": 0.883,
+      "median_days_to_alert": 49,
+      "alerted_before_onset": 0.019
+    },
+    "test": {
+      "cusum": {
+        "false_alert_stable": 0.091,
+        "caught": 0.868,
+        "median_days_to_alert": 50,
+        "alerted_before_onset": 0.029
+      },
+      "naive_week_on_week": {
+        "false_alert_stable": 0.997,
+        "caught": 0.152,
+        "median_days_to_alert": 11,
+        "alerted_before_onset": 0.848
+      }
+    },
+    "users": 600,
+    "days": 180,
+    "decline_share": 0.35
+  },
+  "seconds": 17
+}
