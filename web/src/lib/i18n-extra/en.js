@@ -31,7 +31,7 @@ export default {
   c_plan_title: 'Daily plan', c_plan_note: 'Shown on the home screen every day and read aloud at the time.', c_time: 'Time', c_what: 'What to do', c_add_plan: 'Add to plan',
   c_ph_plan: 'Blood pressure tablet after breakfast',
   c_lang_voice: 'Language and voice', c_read_aloud: 'Read things aloud', c_speed: 'Speaking speed', c_test_voice: 'Test the voice',
-  c_no_voice: 'This tablet has no {lang} voice. Install it in Settings > Text-to-speech.',
+  c_no_voice: 'This device has no {lang} voice yet.',
   c_names_pin: 'Names and PIN', c_person_name: "Person's name", c_carer_name: "Carer's name", c_new_pin: 'New 4-digit PIN', c_change_pin: 'Change PIN', c_pin_changed: 'PIN changed.',
   c_backup: 'Backup', c_backup_note: 'Everything is saved on this tablet only. Save a backup file now and then.', c_save_backup: 'Save backup', c_restore: 'Restore backup',
   c_restored: 'Backup restored.', c_restore_fail: 'This file could not be restored.',
@@ -48,4 +48,7 @@ export default {
   logout_no: 'No, stay here',
   no_facts: 'Nothing to practise yet. Your carer can add things to remember.',
   no_plan: 'No plan yet. Your carer can add one in the carer area.',
+  c_voice_used: 'Voice in use: {voice}',
+  c_voice_help: 'On a Windows computer, open BrainBuddy in Microsoft Edge, which has free voices for most Indian languages. On an Android tablet: Settings > Text-to-speech > Google > install the language. Then come back here.',
+  c_voice_check: 'Check again',
 };

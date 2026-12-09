@@ -325,3 +325,5 @@ img { max-width: 100%; }
   .btn-quiet { padding: 8px 12px; font-size: 16px; }
   .modal-actions { grid-template-columns: 1fr; }
 }
+.voice-help { display: grid; gap: 8px; font-size: 16px; }
+.voice-help .btn { justify-self: start; min-height: 48px; font-size: 16px; }

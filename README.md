@@ -85,7 +85,7 @@ Accounts live on the tablet. There is no server, no sign-in with an email and no
 - **The alert is slow.** A median of 50 days after a gentle decline begins. A sharp week-long drop (a fall, an infection) can also trigger it, which is arguably useful but is not what it was tuned for.
 - **The games measure game skill.** Scores depend on sleep, mood, eyesight and familiarity with tablets, not only on memory.
 - **Translations need checking.** About 170 phrases in each of 11 Indian languages. I wrote them; native speakers should review them before real use (`docs/languages.md`). A test checks that every language has every phrase.
-- **Voice depends on the device.** Speech uses the tablet's installed voices. Some Indian languages need voice data installed first.
+- **Voice depends on the device.** Speech uses the browser's voices. On Windows, Chrome often has English only, while Microsoft Edge has natural voices for most Indian languages; on Android, voices can be installed in the text-to-speech settings. When a language has no voice, BrainBuddy hides the speaker button and the carer's Settings explains how to add one.
 - **Accounts are per tablet.** Without a server, a carer cannot log in from their own phone. A backup file moves an account between devices. Cloud accounts would need a database and would change the privacy promise.
 
 ## How it is built
@@ -111,7 +111,7 @@ You need Node 22.
 cd web
 npm install
 npm run dev        # the app at http://localhost:5173
-npm test           # 18 tests: algorithms, fast simulations, translation completeness
+npm test           # 22 tests: algorithms, fast simulations, translations, voice choice
 npm run sim        # full simulations (about 20 s), rewrites src/data/evidence.json
 npm run build      # production build in web/dist
 ```

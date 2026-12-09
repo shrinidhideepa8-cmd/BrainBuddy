@@ -13,5 +13,9 @@ The language is chosen on the second screen, and from then on everything is in t
   1. Add an entry to `LANGS` with its speech tag (for example `as-IN` for Assamese) and its Noto font.
   2. Add a block of patient strings and an `i18n-extra/<code>.js` file. Any missing phrase falls back to English, but the test will flag it.
 - **Dates and numbers:** the browser formats these for each language (`Intl`). Urdu uses right-to-left layout and Eastern Arabic digits.
-- **Speech:** uses the device's installed voices. On Android: Settings, then Text-to-speech, then install voice data for the language.
+- **Speech:** BrainBuddy has no voices of its own; it uses the ones the browser or device provides (`web/src/lib/speech.js`).
+  - **Windows:** Chrome usually has English voices only. Microsoft Edge adds free online "Natural" voices for most Indian languages.
+  - **Android:** Settings, then Text-to-speech, then Google, then install the language.
+  - **Choosing a voice:** BrainBuddy prefers natural online voices and understands Android-style tags such as `ta_IN`.
+  - **No voice available:** it never reads one language with another language's voice. The speaker button is hidden, and the carer's Settings explains how to add the voice.
 - **Content entered by the carer** (names, plan items, questions) is shown exactly as typed, so it can be written in any language.

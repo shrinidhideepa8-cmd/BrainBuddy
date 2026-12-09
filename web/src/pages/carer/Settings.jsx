@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { actions, getState, hashPin, useStore } from '../../lib/store.js';
 import { LANGS, loadFont, translate } from '../../lib/i18n.js';
-import { configure, hasVoice, say } from '../../lib/speech.js';
+import { configure, pickVoice, say, useVoices } from '../../lib/speech.js';
 import { allPhotoEntries, putPhoto } from '../../lib/db.js';
 import { demoState } from '../../lib/demo.js';
 import { useT } from '../../lib/useT.js';
@@ -15,9 +15,11 @@ export default function Settings() {
   const [msg, setMsg] = useState('');
   const [asking, setAsking] = useState(false);
   const fileRef = useRef();
+  const voices = useVoices();
+  const voice = pickVoice(voices, p.language);
 
   const lang = (l) => { loadFont(l); actions.setLanguage(l); };
-  const voice = (v) => { configure({ enabled: v }); actions.setProfile({ voice: v }); };
+  const setVoiceOn = (v) => { configure({ enabled: v }); actions.setProfile({ voice: v }); };
   const rate = (r) => { configure({ rate: r }); actions.setProfile({ rate: r }); };
   const savePin = async () => { actions.setProfile({ pinHash: await hashPin(pin) }); setPin(''); setMsg(t('c_pin_changed')); };
 
@@ -54,13 +56,21 @@ export default function Settings() {
           ))}
         </div>
         <div className="form-grid">
-          <label className="check"><input type="checkbox" checked={p.voice !== false} onChange={(e) => voice(e.target.checked)} /> {t('c_read_aloud')}</label>
+          <label className="check"><input type="checkbox" checked={p.voice !== false} onChange={(e) => setVoiceOn(e.target.checked)} /> {t('c_read_aloud')}</label>
           <label>{t('c_speed')}
             <input type="range" min="0.6" max="1.2" step="0.05" value={p.rate || 0.9} onChange={(e) => rate(+e.target.value)} />
           </label>
-          <button className="btn btn-ghost" onClick={() => say(translate(p.language, 'greet_morning', { name: p.name }), p.language)}>{t('c_test_voice')}</button>
+          {voice && <button className="btn btn-ghost" onClick={() => say(translate(p.language, 'greet_morning', { name: p.name }), p.language)}>🔊 {t('c_test_voice')}</button>}
         </div>
-        {!hasVoice(p.language) && <p className="note">{t('c_no_voice', { lang: LANGS[p.language].name })}</p>}
+        {voice ? (
+          <p className="muted small">{t('c_voice_used', { voice: voice.name })}</p>
+        ) : (
+          <div className="note voice-help">
+            <b>{t('c_no_voice', { lang: LANGS[p.language].name })}</b>
+            <p>{t('c_voice_help')}</p>
+            <button className="btn btn-ghost" onClick={() => window.location.reload()}>{t('c_voice_check')}</button>
+          </div>
+        )}
       </section>
 
       <section className="panel">
