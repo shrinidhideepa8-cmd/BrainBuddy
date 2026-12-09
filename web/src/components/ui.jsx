@@ -49,3 +49,19 @@ export function Logo({ size = 34 }) {
 export function Cheer({ text, kind = 'good' }) {
   return <div className={`cheer cheer-${kind}`} role="status">{text}</div>;
 }
+
+/** A simple yes/no question in a large box, for anything that should not happen by accident. */
+export function Confirm({ title, body, yes, no, onYes, onNo }) {
+  return (
+    <div className="modal-back" onClick={onNo}>
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" onClick={(e) => e.stopPropagation()}>
+        <h2 id="confirm-title">{title}</h2>
+        {body && <p>{body}</p>}
+        <div className="modal-actions">
+          <button className="btn btn-ghost btn-xl" onClick={onNo} autoFocus>{no}</button>
+          <button className="btn btn-primary btn-xl" onClick={onYes}>{yes}</button>
+        </div>
+      </div>
+    </div>
+  );
+}

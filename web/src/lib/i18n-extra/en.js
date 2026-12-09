@@ -41,4 +41,11 @@ export default {
   c_trend_alert: "Scores have stayed below this person's usual range since {date}.", c_trend_ok: "Scores are within this person's usual range.", c_practising: 'Things being practised',
   c_report_fine: 'BrainBuddy is a memory-support app, not a medical test. Scores depend on sleep, mood and health. Please discuss them with a doctor.', c_the_carer: 'the carer',
   c_how_english: 'This page is in English because it describes the technical tests.',
+  logout: 'Log out',
+  logout_q: 'Log out, {name}?',
+  logout_body: 'To come back, tap your name on the log-in screen.',
+  logout_yes: 'Yes, log out',
+  logout_no: 'No, stay here',
+  no_facts: 'Nothing to practise yet. Your carer can add things to remember.',
+  no_plan: 'No plan yet. Your carer can add one in the carer area.',
 };

@@ -30,7 +30,7 @@ export default function Remember({ go }) {
     return (
       <div className="screen">
         <TopBar onHome={() => go('home')} title={t('remember')} />
-        <main className="remember"><p className="big-word">{t('nothing_due')}</p>
+        <main className="remember"><p className="big-word">{t(getState().facts.length ? 'nothing_due' : 'no_facts')}</p>
           <button className="btn btn-primary btn-xl" onClick={() => go('home')}>{t('home')}</button></main>
       </div>
     );

@@ -15,7 +15,7 @@ BrainBuddy is a tablet app for older adults living with dementia and the family 
 2. A language screen. Each language is shown in its own script, with the English name underneath for helpers.
 3. Log in or sign up, in the chosen language. Sign-up asks one question per screen: the person's name, their carer, and a 4-digit carer PIN.
 
-From the language screen on, everything is in that language, including the carer dashboard. Several people can have accounts on one tablet. Logging in means tapping your name, because a password is a barrier for someone with memory loss; the carer PIN protects the settings.
+From the language screen on, everything is in that language, including the carer dashboard. Several people can have accounts on one tablet. A **Log out** button sits on the home screen next to **Carer**, and asks "Log out?" with big Yes and No buttons so it cannot happen by accident. Logging in means tapping your name, because a password is a barrier for someone with memory loss; the carer PIN protects the settings.
 
 **For the person**
 - A home screen with the day, date and time in large type, today's plan (tablets, meals, a walk) and three big buttons. Reminders are read aloud when they come due.

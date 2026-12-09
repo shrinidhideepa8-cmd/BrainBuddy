@@ -22,7 +22,8 @@ Each screen asks for one thing, so a carer and an older person can go through it
 - **Sign-up:** a four-step wizard with one question per screen and a large input. The carer can be skipped, and the PIN is typed twice.
 - **Accounts:** stored per tablet (`brainbuddy:accounts`, with each account's data under `brainbuddy:v1:<id>`), so a family or a day-care centre can share a tablet.
 - **Logging in:** tap your name, with no password. A password is the hardest part of most apps for someone with memory loss. The 4-digit carer PIN guards the dashboard instead.
-- **Logging out:** found in the carer's Settings, so it cannot happen by accident. It returns to the log-in screen in the same language.
+- **Logging out:** a labelled button on the home screen (and in the carer's Settings). It always asks first, with big "No, stay here" and "Yes, log out" buttons, then returns to the log-in screen in the same language.
+- **Empty screens explain themselves:** with nothing added yet, memory practice, the daily plan and the "Who is this?" game say what the carer can add, instead of looking finished or broken.
 
 ## Adaptive difficulty (`core/ability.js`)
 

@@ -309,3 +309,19 @@ img { max-width: 100%; }
 .wizard-actions { display: flex; justify-content: flex-end; }
 .wizard-actions .btn { min-width: 200px; }
 .plan-list li.plan-empty { display: block; border-bottom: 0; }
+
+/* log out and confirm */
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.btn-logout { background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(255, 255, 255, 0.35); }
+.modal-back { position: fixed; inset: 0; background: rgba(15, 25, 45, 0.55); display: grid; place-items: center; padding: 20px; z-index: 50; }
+.modal { background: var(--surface); border-radius: 26px; padding: 30px 28px; max-width: 520px; width: 100%; display: grid; gap: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
+.modal h2 { font-size: 30px; }
+.modal p { color: var(--muted); font-size: 20px; }
+.modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.modal-actions .btn { padding-left: 12px; padding-right: 12px; }
+.tile-note { font-size: 14px; font-weight: 400; color: var(--muted); }
+@media (max-width: 620px) {
+  .topbar .brand { font-size: 0; gap: 0; }
+  .btn-quiet { padding: 8px 12px; font-size: 16px; }
+  .modal-actions { grid-template-columns: 1fr; }
+}

@@ -5,6 +5,7 @@ import { configure, hasVoice, say } from '../../lib/speech.js';
 import { allPhotoEntries, putPhoto } from '../../lib/db.js';
 import { demoState } from '../../lib/demo.js';
 import { useT } from '../../lib/useT.js';
+import { Confirm } from '../../components/ui.jsx';
 
 export default function Settings() {
   const t = useT();
@@ -12,6 +13,7 @@ export default function Settings() {
   const isDemo = useStore((s) => s.demo);
   const [pin, setPin] = useState('');
   const [msg, setMsg] = useState('');
+  const [asking, setAsking] = useState(false);
   const fileRef = useRef();
 
   const lang = (l) => { loadFont(l); actions.setLanguage(l); };
@@ -84,12 +86,16 @@ export default function Settings() {
       <section className="panel">
         <h2>{t('c_account')}</h2>
         <div className="row start">
-          <button className="btn btn-primary" onClick={() => actions.logOut()}>{t('c_logout')}</button>
+          <button className="btn btn-primary" onClick={() => setAsking(true)}>🚪 {t('c_logout')}</button>
           {!isDemo && <button className="btn btn-ghost" onClick={async () => actions.replace(await demoState(p.language))}>{t('c_load_demo')}</button>}
           <button className="btn btn-danger" onClick={() => { if (window.confirm(t('c_delete_confirm', { name: p.name }))) actions.deleteAccount(); }}>{t('c_delete')}</button>
         </div>
       </section>
       {msg && <p className="note" role="status">{msg}</p>}
+      {asking && (
+        <Confirm title={t('logout_q', { name: p.name })} body={t('logout_body')} yes={t('logout_yes')} no={t('logout_no')}
+          onYes={() => actions.logOut()} onNo={() => setAsking(false)} />
+      )}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { useT } from '../lib/useT.js';
 import { localeOf } from '../lib/i18n.js';
 import { dayKey, minutesNow, toMinutes } from '../lib/dates.js';
 import { due } from '../core/spaced.js';
-import { Photo, Speak, TopBar } from '../components/ui.jsx';
+import { Confirm, Photo, Speak, TopBar } from '../components/ui.jsx';
 
 function useNow() {
   const [now, setNow] = useState(new Date());
@@ -16,6 +16,7 @@ export default function Home({ go }) {
   const t = useT();
   const s = useStore();
   const now = useNow();
+  const [asking, setAsking] = useState(false);
   const loc = localeOf(t.lang);
   const name = s.profile.name;
   const h = now.getHours();
@@ -43,7 +44,18 @@ export default function Home({ go }) {
 
   return (
     <div className="screen">
-      <TopBar right={<button className="btn-quiet" onClick={() => go('carer')}>{t('carer')}</button>} />
+      <TopBar
+        right={
+          <span className="top-actions">
+            <button className="btn-quiet" onClick={() => go('carer')}><span aria-hidden="true">⚙️</span> {t('carer')}</button>
+            <button className="btn-quiet btn-logout" onClick={() => setAsking(true)}><span aria-hidden="true">🚪</span> {t('logout')}</button>
+          </span>
+        }
+      />
+      {asking && (
+        <Confirm title={t('logout_q', { name })} body={t('logout_body')} yes={t('logout_yes')} no={t('logout_no')}
+          onYes={() => actions.logOut()} onNo={() => setAsking(false)} />
+      )}
       <main className="home">
         <section className="today">
           <p className="greet">{greet}</p>
@@ -74,7 +86,7 @@ export default function Home({ go }) {
                 {r.done ? <span className="tick">✓ {t('done')}</span> : null}
               </li>
             ))}
-            {!items.length && <li className="muted plan-empty">{t('nothing_left')}</li>}
+            {!items.length && <li className="muted plan-empty">{t(s.reminders.length ? 'nothing_left' : 'no_plan')}</li>}
           </ul>
         </section>
 

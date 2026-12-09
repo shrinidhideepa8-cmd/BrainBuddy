@@ -28,6 +28,7 @@ export default function Games({ go }) {
             <button key={k} className="game-tile" onClick={() => go('play', { game: k })} disabled={k === 'whois' && !hasFamily}>
               <span className="game-icon" aria-hidden="true">{g.icon}</span>
               <span>{t(g.title)}</span>
+              {k === 'whois' && !hasFamily && <span className="tile-note">{t('need_family')}</span>}
             </button>
           ))}
         </div>
