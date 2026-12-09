@@ -74,7 +74,7 @@ export default function Home({ go }) {
                 {r.done ? <span className="tick">✓ {t('done')}</span> : null}
               </li>
             ))}
-            {!items.length && <li className="muted">{t('nothing_left')}</li>}
+            {!items.length && <li className="muted plan-empty">{t('nothing_left')}</li>}
           </ul>
         </section>
 
