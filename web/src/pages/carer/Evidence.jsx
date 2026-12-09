@@ -1,11 +1,14 @@
 import ev from '../../data/evidence.json';
+import { useT } from '../../lib/useT.js';
 
 const pct = (v) => `${Math.round(v * 100)}%`;
 
 export default function Evidence() {
+  const t = useT();
   const d = ev.difficulty, m = ev.memory, tr = ev.trend.test;
   return (
-    <div className="manage prose">
+    <div className="manage prose" lang="en">
+      {t.lang !== 'en' && <p className="note" lang={t.lang}>{t('c_how_english')}</p>}
       <section className="panel">
         <h2>How BrainBuddy decides, and how well it works</h2>
         <p>Each method was tested on simulated players before it went into the app, using the same code the app runs. These are simulations, not a clinical trial: they show the methods behave as designed, not that they improve anyone's memory.</p>

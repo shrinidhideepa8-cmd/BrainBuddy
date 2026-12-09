@@ -1,4 +1,18 @@
-// Patient-facing words in 12 languages. The caregiver dashboard is in English.
+import x_en from './i18n-extra/en.js';
+import x_hi from './i18n-extra/hi.js';
+import x_bn from './i18n-extra/bn.js';
+import x_te from './i18n-extra/te.js';
+import x_mr from './i18n-extra/mr.js';
+import x_ta from './i18n-extra/ta.js';
+import x_ur from './i18n-extra/ur.js';
+import x_gu from './i18n-extra/gu.js';
+import x_kn from './i18n-extra/kn.js';
+import x_ml from './i18n-extra/ml.js';
+import x_or from './i18n-extra/or.js';
+import x_pa from './i18n-extra/pa.js';
+
+// Every word on screen in 12 languages: patient screens here, onboarding and the
+// carer dashboard in i18n-extra/. Only the technical "How it works" page is English.
 // Translations were written for this project and should be checked by native
 // speakers before real use; see docs/languages.md.
 
@@ -188,7 +202,11 @@ const S = {
   },
 };
 
+const EXTRA = { en: x_en, hi: x_hi, bn: x_bn, te: x_te, mr: x_mr, ta: x_ta, ur: x_ur, gu: x_gu, kn: x_kn, ml: x_ml, or: x_or, pa: x_pa };
+for (const l of Object.keys(S)) Object.assign(S[l], EXTRA[l]);
+
 export const KEYS = Object.keys(S.en);
+export const STRINGS = S;
 
 export function translate(lang, key, vars = {}) {
   const s = (S[lang] && S[lang][key]) || S.en[key] || key;

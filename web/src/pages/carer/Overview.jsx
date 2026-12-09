@@ -3,12 +3,13 @@ import { mastery, LADDER_MIN } from '../../core/spaced.js';
 import { SKILLS, chance } from '../../core/ability.js';
 import { dailySeries, useStore } from '../../lib/store.js';
 import { addDays, dayKey } from '../../lib/dates.js';
+import { localeOf } from '../../lib/i18n.js';
+import { useT } from '../../lib/useT.js';
 import { Meter, TrendChart } from '../../components/charts.jsx';
 
-const SKILL_NAME = { memory: 'Memory (pairs)', attention: 'Attention (find it)', language: 'Language (which belongs)', sequence: 'Sequencing (repeat the order)', recognition: 'Recognising family' };
-const fmt = (d) => new Date(d + 'T12:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-
 export default function Overview({ goTab }) {
+  const t = useT();
+  const loc = localeOf(t.lang);
   const s = useStore();
   const series = dailySeries(s);
   const r = detect(series.map((d) => ({ day: d.day, score: d.score })));
@@ -20,14 +21,14 @@ export default function Overview({ goTab }) {
   const planned = s.reminders.length * last14.length;
   const doneN = last14.reduce((a, d) => a + (s.doneLog[d] || []).filter((id) => s.reminders.some((x) => x.id === id)).length, 0);
   const name = s.profile.name;
+  const fmt = (d) => new Date(d + 'T12:00').toLocaleDateString(loc, { day: 'numeric', month: 'short' });
 
   let status;
-  if (!r.ready) status = { cls: 'st-wait', head: 'Learning the usual pattern', body: `After about ${r.needed} more days of play, BrainBuddy will know ${name}'s usual range and start watching for lasting changes.` };
-  else if (r.alert) status = { cls: 'st-alert', head: 'A lasting drop since ' + fmt(r.alert), body: `${name}'s game scores have stayed below their usual range for several weeks, not just on a bad day. This can have many causes (sleep, mood, an infection, a new medicine). Consider mentioning it at the next doctor's visit, and print the report from Settings to take along.` };
-  else if (r.level > 0.5) status = { cls: 'st-watch', head: 'Worth keeping an eye on', body: `Scores have been a little below ${name}'s usual range recently. One or two low days are normal; BrainBuddy will tell you if it lasts.` };
-  else status = { cls: 'st-ok', head: 'Within the usual range', body: `${name}'s recent scores are in line with their own normal. BrainBuddy compares ${name} only with ${name}, not with other people.` };
+  if (!r.ready) status = { cls: 'st-wait', head: t('c_st_wait_h'), body: t('c_st_wait_b', { n: r.needed, name }) };
+  else if (r.alert) status = { cls: 'st-alert', head: t('c_st_alert_h', { date: fmt(r.alert) }), body: t('c_st_alert_b', { name }) };
+  else if (r.level > 0.5) status = { cls: 'st-watch', head: t('c_st_watch_h'), body: t('c_st_watch_b', { name }) };
+  else status = { cls: 'st-ok', head: t('c_st_ok_h'), body: t('c_st_ok_b', { name }) };
 
-  const facts = s.facts;
   return (
     <div className="dash-grid">
       <section className={`panel status ${status.cls}`}>
@@ -35,26 +36,26 @@ export default function Overview({ goTab }) {
         <p>{status.body}</p>
         {r.ready && (
           <div className="status-meter">
-            <span className="small">Evidence of a lasting drop</span>
-            <Meter value={r.alert ? 1 : r.level} label="Evidence of a lasting drop" />
+            <span className="small">{t('c_evidence')}</span>
+            <Meter value={r.alert ? 1 : r.level} label={t('c_evidence')} />
           </div>
         )}
       </section>
 
       <section className="panel stats">
-        <div><b>{daysPlayed}/7</b><span>days played this week</span></div>
-        <div><b>{minutes}</b><span>minutes of games this week</span></div>
-        <div><b>{planned ? Math.round((100 * doneN) / planned) : 0}%</b><span>of plan items ticked off, last 14 days</span></div>
+        <div><b>{daysPlayed}/7</b><span>{t('c_days_played')}</span></div>
+        <div><b>{minutes}</b><span>{t('c_minutes')}</span></div>
+        <div><b>{planned ? Math.round((100 * doneN) / planned) : 0}%</b><span>{t('c_plan_done')}</span></div>
       </section>
 
       <section className="panel wide">
-        <div className="spread"><h2>Daily game score</h2><span className="muted small">Dots are single days; the line is the 7-day average</span></div>
-        <TrendChart series={series} baseline={r.ready ? r.baseline : null} spread={r.spread || 0} alertDay={r.alert} />
-        <p className="muted small">The score is the difficulty {name} can manage, estimated from every round. Because games adjust to {name}, the share of rounds won stays near 75% even when ability changes, so the score, not wins, is what is tracked.</p>
+        <div className="spread"><h2>{t('c_score_title')}</h2><span className="muted small">{t('c_score_legend')}</span></div>
+        <TrendChart series={series} baseline={r.ready ? r.baseline : null} spread={r.spread || 0} alertDay={r.alert} t={t} locale={loc} />
+        <p className="muted small">{t('c_score_note', { name })}</p>
       </section>
 
       <section className="panel">
-        <h2>By skill</h2>
+        <h2>{t('c_by_skill')}</h2>
         <ul className="skills">
           {SKILLS.map((k) => {
             const sk = s.skills[k];
@@ -62,32 +63,32 @@ export default function Overview({ goTab }) {
             const diff = older.length >= 10 && recent.length >= 10 ? recent.at(-1).theta - older.at(-1).theta : null;
             return (
               <li key={k}>
-                <span>{SKILL_NAME[k]}</span>
-                <Meter value={chance(sk.theta, 0)} label={SKILL_NAME[k]} />
+                <span>{t(`c_sk_${k}`)}</span>
+                <Meter value={chance(sk.theta, 0)} label={t(`c_sk_${k}`)} />
                 <span className={`delta ${diff === null ? '' : diff < -0.3 ? 'down' : diff > 0.3 ? 'up' : ''}`}>
-                  {diff === null ? 'new' : diff < -0.3 ? 'lower' : diff > 0.3 ? 'higher' : 'steady'}
+                  {t(diff === null ? 'c_new' : diff < -0.3 ? 'c_lower_d' : diff > 0.3 ? 'c_higher_d' : 'c_steady')}
                 </span>
               </li>
             );
           })}
         </ul>
-        <p className="muted small">Bars show the chance of winning a middle-level round.</p>
+        <p className="muted small">{t('c_bars_note')}</p>
       </section>
 
       <section className="panel">
-        <div className="spread"><h2>Things to remember</h2><button className="btn-link" onClick={() => goTab('remember')}>Edit</button></div>
-        {facts.length ? (
+        <div className="spread"><h2>{t('c_things')}</h2><button className="btn-link" onClick={() => goTab('remember')}>{t('c_edit')}</button></div>
+        {s.facts.length ? (
           <ul className="facts-mini">
-            {facts.map((f) => (
+            {s.facts.map((f) => (
               <li key={f.id}>
                 <span>{f.question}</span>
-                <Meter value={mastery(f)} label="learned" />
-                <span className="small muted">{f.seen ? `${Math.round((100 * f.correct) / f.seen)}% right` : 'not started'}</span>
+                <Meter value={mastery(f)} label={t('c_col_learned')} />
+                <span className="small muted">{f.seen ? t('c_right', { n: Math.round((100 * f.correct) / f.seen) }) : t('c_not_started')}</span>
               </li>
             ))}
           </ul>
-        ) : <p className="muted">Add a few facts (a name, the home address, when to take a tablet) for daily practice.</p>}
-        <p className="muted small">A full bar means the fact is now asked only every {LADDER_MIN.at(-1) / 1440} days.</p>
+        ) : <p className="muted">{t('c_add_facts_hint')}</p>}
+        <p className="muted small">{t('c_full_bar', { n: LADDER_MIN.at(-1) / 1440 })}</p>
       </section>
     </div>
   );

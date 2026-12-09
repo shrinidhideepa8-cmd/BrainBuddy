@@ -1,6 +1,6 @@
 // Small hand-drawn SVG charts for the carer dashboard.
-export function TrendChart({ series, baseline, spread, alertDay }) {
-  if (series.length < 2) return <p className="muted">Charts appear after a few days of play.</p>;
+export function TrendChart({ series, baseline, spread, alertDay, t, locale = 'en-IN' }) {
+  if (series.length < 2) return <p className="muted">{t('c_few_days')}</p>;
   const W = 1040, H = 300, L = 60, R = 16, T = 18, B = 34;
   const ys = series.map((d) => d.score);
   const lo = Math.min(...ys, baseline != null ? baseline - 2.5 * spread : Infinity) - 0.2;
@@ -14,12 +14,12 @@ export function TrendChart({ series, baseline, spread, alertDay }) {
   const months = [];
   for (let d = new Date(series[0].day); d <= new Date(series.at(-1).day); d.setDate(d.getDate() + 1)) if (d.getDate() === 1) months.push(new Date(d));
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Daily game score with the personal normal range">
+    <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={t('c_score_title')}>
       {baseline != null && (
         <g>
           <rect x={L} y={Y(baseline + spread)} width={W - L - R} height={Y(baseline - spread) - Y(baseline + spread)} className="band" />
           <line x1={L} x2={W - R} y1={Y(baseline)} y2={Y(baseline)} className="base" />
-          <text x={W - R} y={Y(baseline + spread) - 6} textAnchor="end" className="axis">usual range</text>
+          <text x={W - R} y={Y(baseline + spread) - 6} textAnchor="end" className="axis">{t('c_usual')}</text>
         </g>
       )}
       {series.map((d) => <circle key={d.day} cx={X(d.day)} cy={Y(d.score)} r="3" className="dot" />)}
@@ -27,15 +27,15 @@ export function TrendChart({ series, baseline, spread, alertDay }) {
       {alertDay && (
         <g>
           <line x1={X(alertDay)} x2={X(alertDay)} y1={T} y2={H - B} className="alert-line" />
-          <text x={X(alertDay) - 6} y={T + 12} textAnchor="end" className="axis alert-text">lasting drop noticed</text>
+          <text x={X(alertDay) - 6} y={T + 12} textAnchor="end" className="axis alert-text">{t('c_noticed')}</text>
         </g>
       )}
       {months.map((m) => {
         const k = m.toISOString().slice(0, 10);
-        return <text key={k} x={X(k)} y={H - 12} textAnchor="middle" className="axis">{m.toLocaleDateString('en-IN', { month: 'short' })}</text>;
+        return <text key={k} x={X(k)} y={H - 12} textAnchor="middle" className="axis">{m.toLocaleDateString(locale, { month: 'short' })}</text>;
       })}
-      <text x={L - 8} y={Y(hi - 0.2) + 4} textAnchor="end" className="axis">higher</text>
-      <text x={L - 8} y={Y(lo + 0.2) + 4} textAnchor="end" className="axis">lower</text>
+      <text x={L - 8} y={Y(hi - 0.2) + 4} textAnchor="end" className="axis">{t('c_higher')}</text>
+      <text x={L - 8} y={Y(lo + 0.2) + 4} textAnchor="end" className="axis">{t('c_lower')}</text>
     </svg>
   );
 }
