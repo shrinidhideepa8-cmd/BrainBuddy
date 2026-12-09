@@ -1,11 +1,14 @@
 // All of BrainBuddy's data, kept on this device (localStorage + IndexedDB for photos).
+// Several people can have accounts on one tablet; each account's data is stored
+// under its own key, and the tablet remembers who is logged in.
 import { useSyncExternalStore } from 'react';
 import { dayScore, newSkill, SKILLS, update } from '../core/ability.js';
 import { answer, learn, newFact } from '../core/spaced.js';
 import { dayKey } from './dates.js';
-import { clearPhotos, delPhoto } from './db.js';
+import { delPhoto } from './db.js';
 
-const KEY = 'brainbuddy:v1';
+const ACCOUNTS = 'brainbuddy:accounts', CURRENT = 'brainbuddy:current', LANG = 'brainbuddy:lang';
+const keyOf = (accountId) => `brainbuddy:v1:${accountId}`;
 export const GAME_SKILL = { pairs: 'memory', findit: 'attention', belongs: 'language', sequence: 'sequence', whois: 'recognition' };
 
 const blank = () => ({
@@ -22,24 +25,28 @@ const blank = () => ({
   demo: false,
 });
 
-function load() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? { ...blank(), ...JSON.parse(raw) } : blank();
-  } catch {
-    return blank();
-  }
-}
+const read = (k, fallback) => { try { const v = localStorage.getItem(k); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full or private mode */ } };
 
-let state = load();
+let device = { accounts: read(ACCOUNTS, []), current: read(CURRENT, null), lang: read(LANG, null) };
+let state = device.current ? { ...blank(), ...read(keyOf(device.current), {}) } : blank();
+if (device.current && !state.profile) { device.current = null; write(CURRENT, null); }
+
 const subs = new Set();
+const notify = () => subs.forEach((f) => f());
 function set(next) {
   state = typeof next === 'function' ? next(state) : next;
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full or private mode */ }
-  subs.forEach((f) => f());
+  if (device.current) write(keyOf(device.current), state);
+  notify();
+}
+function setDevice(patch) {
+  device = { ...device, ...patch };
+  write(ACCOUNTS, device.accounts); write(CURRENT, device.current); write(LANG, device.lang);
+  notify();
 }
 export const getState = () => state;
 export const useStore = (sel = (s) => s) => sel(useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => state));
+export const useDevice = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => device);
 
 const id = () => Math.random().toString(36).slice(2, 10);
 
@@ -49,7 +56,37 @@ export async function hashPin(pin) {
 }
 
 export const actions = {
-  setProfile: (p) => set((s) => ({ ...s, profile: { ...(s.profile || {}), ...p } })),
+  setProfile(p) {
+    set((s) => ({ ...s, profile: { ...(s.profile || {}), ...p } }));
+    if (p.name && device.current) setDevice({ accounts: device.accounts.map((a) => (a.id === device.current ? { ...a, name: p.name } : a)) });
+  },
+
+  /** The language picked before anyone logs in; also applied to the account. */
+  setLanguage(lang) {
+    setDevice({ lang });
+    if (state.profile) set((s) => ({ ...s, profile: { ...s.profile, language: lang } }));
+  },
+
+  async signUp({ name, carerName, pin, language }) {
+    const accountId = 'a-' + id();
+    setDevice({ accounts: [...device.accounts, { id: accountId, name, created: Date.now() }], current: accountId });
+    set({ ...blank(), profile: { name, carerName, language, voice: true, rate: 0.9, pinHash: await hashPin(pin) } });
+  },
+
+  logIn(accountId) {
+    const saved = { ...blank(), ...read(keyOf(accountId), {}) };
+    if (!saved.profile) return;
+    if (device.lang) saved.profile = { ...saved.profile, language: device.lang };
+    setDevice({ current: accountId });
+    set(saved);
+  },
+
+  logOut() {
+    if (state.profile?.language) device.lang = state.profile.language;
+    setDevice({ current: null });
+    state = blank();
+    notify();
+  },
 
   recordRound(game, levelIndex, d, ok, at = Date.now()) {
     const skill = GAME_SKILL[game];
@@ -88,11 +125,23 @@ export const actions = {
     set((s) => ({ ...s, doneLog: { ...s.doneLog, [day]: [...new Set([...(s.doneLog[day] || []), rid])] } }));
   },
 
-  replace: (next) => set({ ...blank(), ...next }),
-  async reset() {
-    await clearPhotos();
-    localStorage.removeItem(KEY);
-    set(blank());
+  /** Replace the current account's data (restore a backup, or open the demo). */
+  replace(next) {
+    if (!device.current || next.demo) {
+      const accountId = next.demo ? 'a-demo' : 'a-' + id();
+      const others = device.accounts.filter((a) => a.id !== accountId);
+      setDevice({ accounts: [...others, { id: accountId, name: next.profile.name, created: Date.now(), demo: Boolean(next.demo) }], current: accountId });
+    }
+    set({ ...blank(), ...next });
+  },
+
+  /** Delete the current account and its photos; other accounts are untouched. */
+  async deleteAccount() {
+    for (const p of state.people) if (p.photo) await delPhoto(p.photo);
+    localStorage.removeItem(keyOf(device.current));
+    setDevice({ accounts: device.accounts.filter((a) => a.id !== device.current), current: null });
+    state = blank();
+    notify();
   },
 };
 

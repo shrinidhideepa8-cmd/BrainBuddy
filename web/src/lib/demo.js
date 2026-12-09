@@ -6,13 +6,12 @@ import { answer, learn, newFact } from '../core/spaced.js';
 import { rng } from '../core/rng.js';
 import { avatar } from './avatar.js';
 import { addDays, dayKey } from './dates.js';
-import { clearPhotos, putPhoto } from './db.js';
+import { putPhoto } from './db.js';
 
 const LEVELS = levelScale(10);
 const GAMES = { memory: 'pairs', attention: 'findit', language: 'belongs', sequence: 'sequence', recognition: 'whois' };
 
 export async function demoState(language = 'en') {
-  await clearPhotos();
   const people = [
     { id: 'p1', name: 'Priya', relation: 'Daughter', look: { seed: 2, hair: 'long', bindi: true } },
     { id: 'p2', name: 'Ravi', relation: 'Son', look: { seed: 5, hair: 'short' } },
@@ -20,7 +19,7 @@ export async function demoState(language = 'en') {
     { id: 'p4', name: 'Anu', relation: 'Granddaughter', look: { seed: 8, hair: 'bun' } },
     { id: 'p5', name: 'Lakshmi', relation: 'Sister', look: { seed: 6, hair: 'bun', grey: true, bindi: true } },
   ];
-  for (const p of people) await putPhoto(p.id, avatar(p.look));
+  for (const p of people) await putPhoto('demo-' + p.id, avatar(p.look));
 
   const r = rng(7);
   const today = dayKey();
@@ -76,7 +75,7 @@ export async function demoState(language = 'en') {
     version: 1,
     profile: { name: 'Kamala', language, voice: true, rate: 0.9, carerName: 'Ravi', pinHash: null },
     skills, levels, days, sessions, facts, reminders, doneLog,
-    people: people.map(({ look, ...p }) => ({ ...p, photo: p.id })),
+    people: people.map(({ look, ...p }) => ({ ...p, photo: 'demo-' + p.id })),
     demo: true,
   };
 }

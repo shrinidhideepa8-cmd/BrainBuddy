@@ -41,16 +41,8 @@ export function TopBar({ onHome, title, right }) {
   );
 }
 
-export function Logo() {
-  return (
-    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
-      <circle cx="20" cy="20" r="19" fill="#1B2B4B" />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
-        <ellipse key={a} cx="20" cy="11" rx="4.2" ry="7.5" fill="#E9A21B" transform={`rotate(${a} 20 20)`} />
-      ))}
-      <circle cx="20" cy="20" r="5" fill="#F7E3B0" />
-    </svg>
-  );
+export function Logo({ size = 34 }) {
+  return <img src="/icon.svg" width={size} height={size} alt="" className="logo" />;
 }
 
 /** A gentle full-screen message that fades by itself. */
