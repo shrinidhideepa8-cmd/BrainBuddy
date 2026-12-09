@@ -4,18 +4,25 @@
 
 BrainBuddy is a tablet app for older adults living with dementia and the family members who look after them. The person gets gentle memory games, practice for the facts that matter most to them, and a simple "today" screen. Their carer gets a dashboard that notices a lasting decline without raising an alarm over one bad day.
 
-**Live app:** _link added after deploy_ · open it and tap **Try with sample data** to see a made-up person, Kamala, with four months of history.
+**Live app:** _link added after deploy_. Open it, choose a language, then tap **Just looking? Try a demo** to see a made-up person, Kamala, with four months of history.
 
 > BrainBuddy is a memory-support and wellbeing tool, not a medical device. It does not diagnose or treat dementia. All data stays on the device.
 
 ## What it does
+
+**Getting started**
+1. A welcome screen with the BrainBuddy logo.
+2. A language screen. Each language is shown in its own script, with the English name underneath for helpers.
+3. Log in or sign up, in the chosen language. Sign-up asks one question per screen: the person's name, their carer, and a 4-digit carer PIN.
+
+From the language screen on, everything is in that language, including the carer dashboard. Several people can have accounts on one tablet. Logging in means tapping your name, because a password is a barrier for someone with memory loss; the carer PIN protects the settings.
 
 **For the person**
 - A home screen with the day, date and time in large type, today's plan (tablets, meals, a walk) and three big buttons. Reminders are read aloud when they come due.
 - Five short games, each training one skill: find the pairs (memory), find it (attention), which one belongs (language), repeat the order (sequencing) and who is this (recognising family, with the family's own photos).
 - Memory practice for a few important facts ("What is your daughter's name?").
 - A family album.
-- Everything in English and 11 Indian languages, with large buttons, no timers, no red "wrong" screens and a read-aloud button on every page.
+- Large buttons, no timers, no red "wrong" screens, and a read-aloud button on every page.
 
 **For the carer** (behind a 4-digit PIN)
 - A trend chart against the person's own usual range, and a plain-language status ("within the usual range", "worth keeping an eye on", "a lasting drop since 16 Nov").
@@ -70,16 +77,16 @@ The obvious week-on-week rule fires for almost everyone, usually because of a ba
 
 ### 4. Private by design
 
-There is no account, no server and no tracking. Photos are resized and kept in the browser's IndexedDB on the tablet, and scores in localStorage. It installs like an app and works offline.
+Accounts live on the tablet. There is no server, no sign-in with an email and no tracking. Photos are resized and kept in the browser's IndexedDB on the tablet, and scores in localStorage. It installs like an app and works offline.
 
 ## What doesn't work yet
 
 - **Simulations only.** The numbers above come from simulated players whose behaviour I designed. They show the methods do what they are meant to; they say nothing about real patients.
 - **The alert is slow.** A median of 50 days after a gentle decline begins. A sharp week-long drop (a fall, an infection) can also trigger it, which is arguably useful but is not what it was tuned for.
 - **The games measure game skill.** Scores depend on sleep, mood, eyesight and familiarity with tablets, not only on memory.
-- **Translations need checking.** I wrote them; native speakers should review them before real use (`docs/languages.md`).
+- **Translations need checking.** About 170 phrases in each of 11 Indian languages. I wrote them; native speakers should review them before real use (`docs/languages.md`). A test checks that every language has every phrase.
 - **Voice depends on the device.** Speech uses the tablet's installed voices. Some Indian languages need voice data installed first.
-- **One device.** Without a server, a carer cannot see the dashboard from their own phone. A backup file moves data between devices.
+- **Accounts are per tablet.** Without a server, a carer cannot log in from their own phone. A backup file moves an account between devices. Cloud accounts would need a database and would change the privacy promise.
 
 ## How it is built
 
@@ -88,7 +95,8 @@ web/src/core/   the algorithms (pure JavaScript, shared by the app and the simul
   ability.js      adaptive difficulty, frustration guard, single-day scores
   spaced.js       spaced retrieval ladder, errorless formats
   trend.js        CUSUM decline alert and the naive rule it is compared with
-web/src/        the React app: patient screens, games, carer dashboard, 12 languages
+web/src/        the React app: onboarding, patient screens, games, carer dashboard
+  lib/i18n.js     patient phrases in 12 languages; lib/i18n-extra/ onboarding and dashboard phrases
 sim/            simulated players and the three experiments → web/src/data/evidence.json
 docs/           design notes and translation notes
 ```
@@ -103,7 +111,7 @@ You need Node 22.
 cd web
 npm install
 npm run dev        # the app at http://localhost:5173
-npm test           # 15 tests: algorithms and fast versions of the simulations
+npm test           # 18 tests: algorithms, fast simulations, translation completeness
 npm run sim        # full simulations (about 20 s), rewrites src/data/evidence.json
 npm run build      # production build in web/dist
 ```

@@ -10,6 +10,20 @@ Older adults with mild to moderate memory problems, using a shared family tablet
 - **Spoken help.** A read-aloud button is on every patient screen, and a reminder is spoken once when it comes due.
 - **Calm colours.** Daylight background, navy text, marigold (a flower familiar from Indian festivals) for actions, leaf green for success. Rose appears only on the carer's alert card.
 
+## Getting started and accounts
+
+The first three screens are:
+1. the logo;
+2. the language;
+3. log in or sign up.
+
+Each screen asks for one thing, so a carer and an older person can go through it together.
+
+- **Sign-up:** a four-step wizard with one question per screen and a large input. The carer can be skipped, and the PIN is typed twice.
+- **Accounts:** stored per tablet (`brainbuddy:accounts`, with each account's data under `brainbuddy:v1:<id>`), so a family or a day-care centre can share a tablet.
+- **Logging in:** tap your name, with no password. A password is the hardest part of most apps for someone with memory loss. The 4-digit carer PIN guards the dashboard instead.
+- **Logging out:** found in the carer's Settings, so it cannot happen by accident. It returns to the log-in screen in the same language.
+
 ## Adaptive difficulty (`core/ability.js`)
 
 - **Model:** P(success) = 1 / (1 + e^−(θ − d)). θ is the person's ability for one skill; d is the round's difficulty.
